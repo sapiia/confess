@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question for You ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        h1 {
+            color: #e84393;
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-container {
+            margin: 40px 0;
+            padding: 20px;
+        }
+        
+        .question {
+            font-size: 2.8rem;
+            color: #fd79a8;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .question::after {
+            content: "❤️";
+            position: absolute;
+            right: -45px;
+            top: -5px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 45px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-yes {
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            color: white;
+            z-index: 10;
+        }
+        
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(to right, #00a08b, #8bb936);
+        }
+        
+        .btn-no {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            position: relative;
+            transition: all 0.1s ease;
+        }
+        
+        .btn-no:hover {
+            transform: scale(1.05);
+        }
+        
+        .surprise-page {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .surprise-content {
+            padding: 30px;
+        }
+        
+        .surprise-title {
+            color: #e84393;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .surprise-text {
+            font-size: 1.8rem;
+            color: #636e72;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .hearts-container {
+            font-size: 2.5rem;
+            margin: 30px 0;
+            color: #fd79a8;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .hidden-message {
+            background: linear-gradient(45deg, #ffeaa7, #fab1a0);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-size: 1.6rem;
+            color: #2d3436;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-left: 8px solid #e84393;
+        }
+        
+        .back-btn {
+            background: #6c5ce7;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: #5b4fcf;
+            transform: scale(1.05);
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #636e72;
+            font-size: 1.1rem;
+        }
+        
+        .runaway-counter {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #e84393;
+            font-weight: bold;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1, .surprise-title {
+                font-size: 2.5rem;
+            }
+            
+            .question {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                padding: 15px 35px;
+                font-size: 1.6rem;
+            }
+            
+            .options {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1, .surprise-title {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1.4rem;
+            }
+            
+            .card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>A Special Question For You ❤️</h1>
+            
+            <div id="question-page" class="question-container">
+                <div class="question">Do you love me?</div>
+                
+                <div class="options">
+                    <button id="yes-btn" class="btn btn-yes">
+                        <i class="fas fa-heart"></i> Yes!
+                    </button>
+                    <button id="no-btn" class="btn btn-no">
+                        <i class="fas fa-times-circle"></i> No
+                    </button>
+                </div>
+                
+                <div id="runaway-counter" class="runaway-counter">
+                    The "No" button ran away <span id="run-count">0</span> times!
+                </div>
+            </div>
+            
+            <div id="surprise-page" class="surprise-page">
+                <div class="surprise-content">
+                    <h2 class="surprise-title">Yay! You said YES! 🎉</h2>
+                    
+                    <div class="hearts-container">
+                        <i class="fas fa-heart"></i>
+                        <i class="fas fa-heart"></i>
+                        <i class="fas fa-heart"></i>
+                        <i class="fas fa-heart"></i>
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    
+                    <p class="surprise-text">
+                        This made my day! Actually, it made my whole week! 💖
+                    </p>
+                    
+                    <div class="hidden-message">
+                        <p><i class="fas fa-star"></i> I've been wanting to ask you this for so long!</p>
+                        <p><i class="fas fa-star"></i> Your smile brightens up my world 🌞</p>
+                        <p><i class="fas fa-star"></i> I really hope we can get to know each other better!</p>
+                    </div>
+                    
+                    <p class="surprise-text">
+                        Can't wait to see you and talk more about this! 😊
+                    </p>
+                    
+                    <button id="back-btn" class="back-btn">
+                        <i class="fas fa-arrow-left"></i> Back to Question
+                    </button>
+                </div>
+            </div>
+            
+            <div class="footer">
+                Made with <i class="fas fa-heart" style="color:#e84393;"></i> for someone special
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get DOM elements
+        const questionPage = document.getElementById('question-page');
+        const surprisePage = document.getElementById('surprise-page');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const backBtn = document.getElementById('back-btn');
+        const runCountElement = document.getElementById('run-count');
+        
+        // Track how many times the "No" button ran away
+        let runCount = 0;
+        
+        // Function to move the "No" button to a random position
+        function moveNoButton() {
+            // Increase run count
+            runCount++;
+            runCountElement.textContent = runCount;
+            
+            // Get viewport dimensions
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            
+            // Get button dimensions
+            const buttonWidth = noBtn.offsetWidth;
+            const buttonHeight = noBtn.offsetHeight;
+            
+            // Calculate max positions (accounting for button size)
+            const maxX = viewportWidth - buttonWidth - 50;
+            const maxY = viewportHeight - buttonHeight - 50;
+            
+            // Generate random position within bounds
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            // Apply the new position (with a minimum offset from edges)
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${Math.max(20, randomX)}px`;
+            noBtn.style.top = `${Math.max(20, randomY)}px`;
+            
+            // Change button color for fun
+            const colors = [
+                'linear-gradient(to right, #ff416c, #ff4b2b)',
+                'linear-gradient(to right, #4776E6, #8E54E9)',
+                'linear-gradient(to right, #FF5F6D, #FFC371)',
+                'linear-gradient(to right, #2193b0, #6dd5ed)',
+                'linear-gradient(to right, #cc2b5e, #753a88)'
+            ];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            noBtn.style.background = randomColor;
+            
+            // Change button text for fun
+            const texts = ['No', 'Maybe?', 'Not sure', 'Try again', 'Nope', 'Uh uh', 'Not today'];
+            noBtn.innerHTML = `<i class="fas fa-running"></i> ${texts[Math.floor(Math.random() * texts.length)]}`;
+            
+            // Play a sound effect if available (optional)
+            playRunSound();
+        }
+        
+        // Function to play a sound when the button runs away
+        function playRunSound() {
+            // Create a simple beep sound using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 400 + (runCount * 20); // Frequency increases with each run
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.2);
+            } catch (e) {
+                // If audio context fails, just continue silently
+                console.log("Audio not supported");
+            }
+        }
+        
+        // Function to show the surprise page
+        function showSurprise() {
+            questionPage.style.display = 'none';
+            surprisePage.style.display = 'block';
+            
+            // Add some fun effects
+            const heartsContainer = document.querySelector('.hearts-container');
+            heartsContainer.innerHTML = '';
+            
+            // Create floating hearts
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.position = 'absolute';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${Math.random() * 2 + 1.5}rem`;
+                heart.style.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                heart.style.opacity = '0.7';
+                heart.style.animation = `float ${Math.random() * 3 + 2}s ease-in-out infinite`;
+                heart.style.animationDelay = `${Math.random() * 2}s`;
+                heartsContainer.appendChild(heart);
+            }
+            
+            // Play a happy sound
+            playHappySound();
+        }
+        
+        // Function to play a happy sound
+        function playHappySound() {
+            try {
+                // Create a simple happy melody using Web Audio API
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Define a simple happy melody (frequencies for C, E, G notes)
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                
+                notes.forEach((note, index) => {
+                    setTimeout(() => {
+                        const oscillator = audioContext.createOscillator();
+                        const gainNode = audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioContext.destination);
+                        
+                        oscillator.frequency.value = note;
+                        oscillator.type = 'sine';
+                        
+                        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                        
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 0.3);
+                    }, index * 200);
+                });
+            } catch (e) {
+                console.log("Audio not supported");
+            }
+        }
+        
+        // Function to go back to the question page
+        function goBackToQuestion() {
+            surprisePage.style.display = 'none';
+            questionPage.style.display = 'block';
+            
+            // Reset the "No" button position
+            noBtn.style.position = 'relative';
+            noBtn.style.left = 'auto';
+            noBtn.style.top = 'auto';
+            noBtn.style.background = 'linear-gradient(to right, #ff416c, #ff4b2b)';
+            noBtn.innerHTML = '<i class="fas fa-times-circle"></i> No';
+        }
+        
+        // Event listeners
+        yesBtn.addEventListener('click', showSurprise);
+        
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', function(e) {
+            // Prevent default to avoid scrolling on mobile
+            e.preventDefault();
+            moveNoButton();
+        });
+        
+        noBtn.addEventListener('click', function(e) {
+            // If someone manages to click it, move it again
+            moveNoButton();
+            e.preventDefault();
+        });
+        
+        backBtn.addEventListener('click', goBackToQuestion);
+        
+        // Add some confetti effect when the page loads
+        window.addEventListener('load', function() {
+            // Simple welcome effect
+            yesBtn.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                yesBtn.style.transform = 'scale(1)';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
